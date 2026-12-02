@@ -34,13 +34,13 @@ resource "aws_security_group" "web_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  # Allow SSH traffic
+  # Allow SSH traffic only from my IP
   ingress {
-    description = "SSH"
+    description = "SSH - Restricted to my IP"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = ["106.215.173.53/32"]
   }
 
   # Allow outbound traffic
