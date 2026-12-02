@@ -337,3 +337,28 @@ Completed successfully.
 
 ### GitHub Actions Pipeline
 ![GitHub Actions](screenshots/06-github-actions.png)
+
+
+---
+
+## Project Screenshots
+
+### 1. AWS EC2 Instance
+
+![AWS EC2 Instance](screenshots/02-ec2-instance.png)
+
+### 2. Nginx Website
+
+![Nginx Website](screenshots/03-nginx-website.png)
+
+### 3. Amazon S3 Bucket
+
+![Amazon S3 Bucket](screenshots/04-s3-bucket.png)
+
+### 4. Terraform Plan
+
+![Terraform Plan](screenshots/05-terraform-plan.png)
+
+### 5. GitHub Actions CI/CD Pipeline
+
+![GitHub Actions](screenshots/06-github-actions.png)
