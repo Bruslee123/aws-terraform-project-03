@@ -325,3 +325,15 @@ Technologies: AWS | Terraform | GitHub Actions | Docker | Linux | Git
 ## Project Status
 
 Completed successfully.
+
+
+## Project Screenshots
+
+### AWS EC2 Instance
+![EC2 Instance](screenshots/02-ec2-instance.png)
+
+### Nginx Website
+![Nginx Website](screenshots/03-nginx-website.png)
+
+### GitHub Actions Pipeline
+![GitHub Actions](screenshots/06-github-actions.png)
