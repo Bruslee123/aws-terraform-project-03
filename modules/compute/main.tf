@@ -59,7 +59,7 @@ resource "aws_security_group" "web_sg" {
 
 # 2. Create EC2 Instance
 resource "aws_instance" "web" {
-  ami                    = data.aws_ami.ubuntu.id
+  ami                    = "ami-0307c6c34fef17219"
   instance_type          = var.instance_type
   subnet_id              = var.public_subnet_id
   vpc_security_group_ids = [aws_security_group.web_sg.id]
