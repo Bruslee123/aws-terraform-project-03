@@ -331,6 +331,27 @@ The AWS resources were subsequently removed. The screenshots below document the 
 
 ## Project Screenshots
 
+## Additional Project Evidence — December 10, 2026
+
+### 1. Terraform VPC and Public Subnets
+
+Historical Terraform configuration showing the VPC CIDR (10.0.0.0/16) and two public subnets. These screenshots document infrastructure-as-code, not currently deployed AWS resources.
+
+![Terraform VPC and Subnets](screenshots/evidence/01-terraform-vpc-subnets.png)
+
+### 2. Internet Gateway and Public Routing
+
+Historical Terraform configuration showing the Internet Gateway, public route table, internet route, and subnet associations.
+
+![Internet Gateway and Routing - Part 1](screenshots/evidence/02-terraform-internet-gateway-routing-1.png)
+
+![Internet Gateway and Routing - Part 2](screenshots/evidence/02-terraform-internet-gateway-routing-2.png)
+
+### 3. GitHub Repository Overview
+
+![GitHub Repository Overview](screenshots/evidence/08-github-repository-overview.png)
+
+
 ### 1. AWS EC2 Instance
 ![AWS EC2 Instance](screenshots/evidence/02-ec2-instance.png)
 
