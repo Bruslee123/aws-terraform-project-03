@@ -1,4 +1,3 @@
-
 name: Terraform CI/CD
 
 on:
@@ -10,14 +9,27 @@ on:
     branches:
       - main
 
+  workflow_dispatch:
+    inputs:
+      confirm_apply:
+        description: "Confirm Terraform Apply on AWS"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+        default: "no"
+
 permissions:
   id-token: write
   contents: read
 
 jobs:
-  terraform:
-    name: Terraform Validation
+  terraform-plan:
+    name: Terraform Validation and Plan
     runs-on: ubuntu-latest
+
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
 
     steps:
       - name: Checkout Repository
@@ -27,30 +39,88 @@ jobs:
         uses: hashicorp/setup-terraform@v4
 
       - name: Configure AWS Credentials
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Verify AWS Identity
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         run: aws sts get-caller-identity
 
       - name: Terraform Format
         run: terraform fmt -check -recursive
 
-      - name: Terraform Init (Push)
-        if: github.event_name == 'push'
-        run: terraform init
-
       - name: Terraform Init (Pull Request)
         if: github.event_name == 'pull_request'
         run: terraform init -backend=false
 
+      - name: Terraform Init (Push or Manual Run)
+        if: github.event_name != 'pull_request'
+        run: terraform init
+
       - name: Terraform Validate
         run: terraform validate
 
-      - name: Terraform Plan
+      - name: Terraform Plan (Push)
         if: github.event_name == 'push'
         run: terraform plan -input=false -no-color
+
+      - name: Terraform Plan (Manual Deployment)
+        if: github.event_name == 'workflow_dispatch'
+        run: terraform plan -input=false -no-color -out=tfplan
+
+      - name: Upload Terraform Plan
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-plan
+          path: tfplan
+          retention-days: 1
+          if-no-files-found: error
+
+  terraform-apply:
+    name: Manual Approval and Terraform Apply
+    runs-on: ubuntu-latest
+
+    needs: terraform-plan
+
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_apply == 'yes'
+
+    environment:
+      name: production
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Download Terraform Plan
+        uses: actions/download-artifact@v4
+        with:
+          name: terraform-plan
+          path: .
+
+      - name: Terraform Apply
+        run: terraform apply -input=false -no-color tfplan
+
+      - name: Terraform Outputs
+        run: terraform output -no-color
+
+      - name: Verify Terraform State
+        run: terraform state list
