@@ -348,3 +348,13 @@ The AWS resources were subsequently removed. The screenshots below document the 
 
 ### 6. GitHub Actions Pipeline
 ![GitHub Actions](screenshots/evidence/06-github-actions.png)
+
+### 7. Successful GitHub Actions Run — December 10, 2026
+
+The GitHub Actions workflow completed successfully, including AWS OIDC authentication, Terraform initialization, validation, and planning. Terraform Apply was not executed.
+
+![GitHub Actions Success - Screenshot 1](screenshots/evidence/07-github-actions-success-1.png)
+
+![GitHub Actions Success - Screenshot 2](screenshots/evidence/07-github-actions-success-2.png)
+
+![GitHub Actions Success - Screenshot 3](screenshots/evidence/07-github-actions-success-3.png)
