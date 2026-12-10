@@ -320,45 +320,31 @@ This project provides hands-on experience with real-world DevOps and cloud infra
 
 **DevOps and Cloud Infrastructure Project**
 
-Technologies: AWS | Terraform | GitHub Actions | Docker | Linux | Git
+Technologies: AWS | Terraform | GitHub Actions | Linux | Git
 
 ## Project Status
 
-Completed successfully.
+Infrastructure deployment and validation were successfully completed on December 2, 2026.
 
+The AWS resources were subsequently removed. The screenshots below document the successful deployment and validation performed during the project.
 
-## Project Screenshots
-
-### AWS EC2 Instance
-![EC2 Instance](screenshots/02-ec2-instance.png)
-
-### Nginx Website
-![Nginx Website](screenshots/03-nginx-website.png)
-
-### GitHub Actions Pipeline
-![GitHub Actions](screenshots/06-github-actions.png)
-
-
----
 
 ## Project Screenshots
 
 ### 1. AWS EC2 Instance
-
-![AWS EC2 Instance](screenshots/02-ec2-instance.png)
+![AWS EC2 Instance](screenshots/evidence/02-ec2-instance.png)
 
 ### 2. Nginx Website
-
-![Nginx Website](screenshots/03-nginx-website.png)
+![Nginx Website](screenshots/evidence/03-nginx-website.png)
 
 ### 3. Amazon S3 Bucket
+![Amazon S3 Bucket](screenshots/evidence/04-s3-bucket.png)
 
-![Amazon S3 Bucket](screenshots/04-s3-bucket.png)
+### 4. Amazon S3 Bucket Configuration
+![S3 Bucket Configuration](screenshots/evidence/04-s3-bucket-details.png)
 
-### 4. Terraform Plan
+### 5. Terraform Plan
+![Terraform Plan](screenshots/evidence/05-terraform-plan.png)
 
-![Terraform Plan](screenshots/05-terraform-plan.png)
-
-### 5. GitHub Actions CI/CD Pipeline
-
-![GitHub Actions](screenshots/06-github-actions.png)
+### 6. GitHub Actions Pipeline
+![GitHub Actions](screenshots/evidence/06-github-actions.png)
