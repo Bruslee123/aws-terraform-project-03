@@ -54,3 +54,9 @@ output "s3_bucket_domain_name" {
   description = "Regional domain name of the S3 bucket"
   value       = module.storage.bucket_domain_name
 }
+
+# Elastic IP Allocation ID
+output "eip_allocation_id" {
+  description = "Elastic IP Allocation ID"
+  value       = module.compute.eip_allocation_id
+}

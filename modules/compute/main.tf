@@ -59,7 +59,7 @@ resource "aws_security_group" "web_sg" {
 
 # 2. Create EC2 Instance
 resource "aws_instance" "web" {
-  ami                    = "ami-0307c6c34fef17219"
+  ami                    = data.aws_ami.ubuntu.id
   instance_type          = var.instance_type
   subnet_id              = var.public_subnet_id
   vpc_security_group_ids = [aws_security_group.web_sg.id]
@@ -78,4 +78,20 @@ resource "aws_instance" "web" {
     Name        = "${var.project_name}-web-server"
     Environment = var.environment
   }
+}
+
+# Elastic IP for the EC2 web server
+resource "aws_eip" "web" {
+  domain = "vpc"
+
+  tags = {
+    Name        = "${var.project_name}-web-eip"
+    Environment = var.environment
+  }
+}
+
+# Associate Elastic IP with EC2 instance
+resource "aws_eip_association" "web" {
+  allocation_id = aws_eip.web.id
+  instance_id   = aws_instance.web.id
 }
