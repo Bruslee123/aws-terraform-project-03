@@ -349,55 +349,68 @@ Infrastructure was provisioned in AWS Mumbai (`ap-south-1`) using Terraform.
 - Terraform outputs and state were verified.
 - Local Terraform plan reports no infrastructure changes.
 
-The older screenshots below document earlier project stages and are retained as historical evidence.
-
 ## Project Screenshots
 
-## Historical Project Evidence — December 10, 2026
+The following screenshots document the current AWS deployment and Terraform automation completed on December 18, 2026.
 
-### 1. Terraform VPC and Public Subnets
+All 29 screenshots are organized by project phase in the `screenshots/` directory.
 
-Historical Terraform configuration showing the VPC CIDR (10.0.0.0/16) and two public subnets. These screenshots document infrastructure-as-code, not currently deployed AWS resources.
+### AWS Account, IAM and GitHub OIDC
 
-![Terraform VPC and Subnets](screenshots/evidence/01-terraform-vpc-subnets.png)
+- [01 github oidc provider](screenshots/01-AWS-Account-IAM/01-github-oidc-provider.png)
+- [02 iam role created](screenshots/01-AWS-Account-IAM/02-iam-role-created.png)
+- [03 iam role trust policy](screenshots/01-AWS-Account-IAM/03-iam-role-trust-policy.png)
+- [05 terraform iam permissions policy](screenshots/01-AWS-Account-IAM/05-terraform-iam-permissions-policy.png)
+- [06 iam role permissions attached](screenshots/01-AWS-Account-IAM/06-iam-role-permissions-attached.png)
+- [09 iam user created](screenshots/01-AWS-Account-IAM/09-iam-user-created.png)
+- [10 iam access key created](screenshots/01-AWS-Account-IAM/10-iam-access-key-created.png)
+- [15 iam s3 get bucket policy permission](screenshots/01-AWS-Account-IAM/15-iam-s3-get-bucket-policy-permission.png)
 
-### 2. Internet Gateway and Public Routing
+### Terraform Setup and Validation
 
-Historical Terraform configuration showing the Internet Gateway, public route table, internet route, and subnet associations.
+- [11 terraform init new backend](screenshots/02-Terraform-Setup/11-terraform-init-new-backend.png)
+- [12 terraform validation](screenshots/02-Terraform-Setup/12-terraform-validation.png)
+- [13 terraform security validation](screenshots/02-Terraform-Setup/13-terraform-security-validation.png)
 
-![Internet Gateway and Routing - Part 1](screenshots/evidence/02-terraform-internet-gateway-routing-1.png)
+### Terraform Infrastructure Deployment
 
-![Internet Gateway and Routing - Part 2](screenshots/evidence/02-terraform-internet-gateway-routing-2.png)
+- [14 terraform plan 15 resources](screenshots/03-Terraform-Infrastructure/14-terraform-plan-15-resources.png)
+- [20 terraform partial state list](screenshots/03-Terraform-Infrastructure/20-terraform-partial-state-list.png)
+- [21 terraform plan tainted s3 review](screenshots/03-Terraform-Infrastructure/21-terraform-plan-tainted-s3-review.png)
+- [22 terraform s3 bucket untainted](screenshots/03-Terraform-Infrastructure/22-terraform-s3-bucket-untainted.png)
+- [23 terraform plan after untaint](screenshots/03-Terraform-Infrastructure/23-terraform-plan-after-untaint.png)
+- [24 terraform apply success](screenshots/03-Terraform-Infrastructure/24-terraform-apply-success.png)
+- [26 terraform state list](screenshots/03-Terraform-Infrastructure/26-terraform-state-list.png)
+- [27 ec2 instance public ip](screenshots/03-Terraform-Infrastructure/27-ec2-instance-public-ip.png)
+- [28 nginx website http 200](screenshots/03-Terraform-Infrastructure/28-nginx-website-http-200.png)
 
-### 3. GitHub Repository Overview
+### S3 Remote Backend and Security
 
-![GitHub Repository Overview](screenshots/evidence/08-github-repository-overview.png)
+- [04 terraform state s3 bucket](screenshots/04-S3-Backend/04-terraform-state-s3-bucket.png)
+- [08 terraform backend updated](screenshots/04-S3-Backend/08-terraform-backend-updated.png)
+- [25 s3 security verification](screenshots/04-S3-Backend/25-s3-security-verification.png)
+- [29 terraform remote state s3](screenshots/04-S3-Backend/29-terraform-remote-state-s3.png)
 
+### GitHub Actions CI/CD
 
-### 1. AWS EC2 Instance
-![AWS EC2 Instance](screenshots/evidence/02-ec2-instance.png)
+- [07 github actions repository variables](screenshots/05-GitHub-Actions/07-github-actions-repository-variables.png)
+- [30 github push new aws backend](screenshots/05-GitHub-Actions/30-github-push-new-aws-backend.png)
+- [31 github actions terraform plan success](screenshots/05-GitHub-Actions/31-github-actions-terraform-plan-success.png)
+- [32 github actions manual apply confirmation](screenshots/05-GitHub-Actions/32-github-actions-manual-apply-confirmation.png)
 
-### 2. Nginx Website
-![Nginx Website](screenshots/evidence/03-nginx-website.png)
+### Final Validation and Outputs
 
-### 3. Amazon S3 Bucket
-![Amazon S3 Bucket](screenshots/evidence/04-s3-bucket.png)
+- [33 terraform final outputs state git clean](screenshots/06-Validation-Outputs/33-terraform-final-outputs-state-git-clean.png)
 
-### 4. Amazon S3 Bucket Configuration
-![S3 Bucket Configuration](screenshots/evidence/04-s3-bucket-details.png)
+## Deployment Verification
 
-### 5. Terraform Plan
-![Terraform Plan](screenshots/evidence/05-terraform-plan.png)
+- AWS region: `ap-south-1` (Mumbai).
+- Terraform infrastructure deployment completed successfully.
+- GitHub Actions AWS authentication through OIDC succeeded.
+- Manual Terraform Apply workflow succeeded.
+- Nginx website returned HTTP 200.
+- Terraform remote state is stored in an encrypted, versioned S3 bucket.
+- Final Terraform outputs and state were verified.
+- Local Terraform plan reported no infrastructure changes.
 
-### 6. GitHub Actions Pipeline
-![GitHub Actions](screenshots/evidence/06-github-actions.png)
-
-### 7. Successful GitHub Actions Run — December 10, 2026
-
-The GitHub Actions workflow completed successfully, including AWS OIDC authentication, Terraform initialization, validation, and planning. Terraform Apply was not executed.
-
-![GitHub Actions Success - Screenshot 1](screenshots/evidence/07-github-actions-success-1.png)
-
-![GitHub Actions Success - Screenshot 2](screenshots/evidence/07-github-actions-success-2.png)
-
-![GitHub Actions Success - Screenshot 3](screenshots/evidence/07-github-actions-success-3.png)
+See [Project03_Evidence.md](docs/Project03_Evidence.md) for the complete screenshot index.
