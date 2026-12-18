@@ -324,14 +324,36 @@ Technologies: AWS | Terraform | GitHub Actions | Linux | Git
 
 ## Project Status
 
-Infrastructure deployment and validation were successfully completed on December 2, 2026.
+**Current deployment successfully completed and verified on December 18, 2026.**
 
-The AWS resources were subsequently removed. The screenshots below document the successful deployment and validation performed during the project.
+Infrastructure was provisioned in AWS Mumbai (`ap-south-1`) using Terraform.
 
+### Current AWS Resources
+
+| Resource | Deployment details |
+|---|---|
+| VPC | `10.0.0.0/16` |
+| Public subnets | Two |
+| EC2 instance | `t3.micro` |
+| Elastic IP | `15.207.180.204` |
+| Web server | Nginx — HTTP 200 verified |
+| Security Group | HTTP port 80 |
+| Application S3 bucket | `aws-terraform-project-03-dev-902771301981-storage` |
+| Terraform backend | Remote S3 state with encryption and versioning |
+
+### CI/CD Verification
+
+- GitHub Actions AWS authentication using OIDC succeeded.
+- Terraform formatting, initialization, validation, and planning succeeded.
+- Manual workflow deployment with `confirm_apply=yes` succeeded.
+- Terraform outputs and state were verified.
+- Local Terraform plan reports no infrastructure changes.
+
+The older screenshots below document earlier project stages and are retained as historical evidence.
 
 ## Project Screenshots
 
-## Additional Project Evidence — December 10, 2026
+## Historical Project Evidence — December 10, 2026
 
 ### 1. Terraform VPC and Public Subnets
 
