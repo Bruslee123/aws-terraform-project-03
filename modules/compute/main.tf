@@ -22,7 +22,7 @@ data "aws_ami" "ubuntu" {
 # 1. Create Security Group
 resource "aws_security_group" "web_sg" {
   name        = "${var.project_name}-web-sg"
-  description = "Allow HTTP and SSH traffic"
+  description = "Allow HTTP traffic"
   vpc_id      = var.vpc_id
 
   # Allow HTTP traffic
@@ -32,15 +32,6 @@ resource "aws_security_group" "web_sg" {
     to_port     = 80
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # Allow SSH traffic only from my IP
-  ingress {
-    description = "SSH - Restricted to my IP"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["106.215.173.53/32"]
   }
 
   # Allow outbound traffic

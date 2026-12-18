@@ -9,7 +9,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "aws-terraform-project-03-tfstate-224955724189"
+    bucket       = "aws-terraform-project-03-tfstate-902771301981"
     key          = "aws-terraform-project-03/terraform.tfstate"
     region       = "ap-south-1"
     encrypt      = true
